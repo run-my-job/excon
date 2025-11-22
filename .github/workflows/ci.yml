@@ -7,33 +7,26 @@
 
 name: CI
 
-on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
-  schedule:
-    - cron: '0 0 * * 1' # At 00:00 on Monday.
-
-
+on: push
 permissions:
   contents: read
 
 jobs:
   test:
-    continue-on-error: ${{ contains(fromJSON('["head", "jruby"]'), matrix.ruby-version) }}
-    runs-on: ubuntu-latest
+    continue-on-error: ${{ contains(fromJSON('["head", "jruby"]'), 
+      matrix.ruby-version) }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         ruby-version: ['3.1', '3.2', '3.3', '3.4', 'head', 'jruby']
     timeout-minutes: 5
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: ${{ matrix.ruby-version }}
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-    - name: Run tests
-      run: bundle exec rake
+      - uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby-version }}
+          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+      - name: Run tests
+        run: bundle exec rake

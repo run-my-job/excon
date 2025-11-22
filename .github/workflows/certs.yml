@@ -9,20 +9,20 @@ name: Check for updated cert bundle
 on:
   schedule:
     - cron: "30 1 * * *"
-  workflow_dispatch:
+  workflow_dispatch: null
 
 permissions:
   contents: read
 
 jobs:
   certs:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Ruby
-      uses: ruby/setup-ruby@v1
-      with:
-        ruby-version: '3.4'
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-    - name: Check certificates
-      run: bundle exec rake test_certs
+      - uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+      - name: Check certificates
+        run: bundle exec rake test_certs
